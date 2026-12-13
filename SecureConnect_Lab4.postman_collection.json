@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "Web Dev III Lab 4 - SecureConnect",
+    "description": "Lab 4 routes: signup, login, protected notes, admin, and chat history. Run Signup then Login; Postman stores the JWT token automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "noteId", "value": "" }
+  ],
+  "item": [
+    { "name": "1 - Signup", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/auth/signup", "body": { "mode": "raw", "raw": "{\n  \"username\": \"Lab Student\",\n  \"email\": \"labstudent@example.com\",\n  \"password\": \"StrongPass123!\"\n}" } } },
+    { "name": "2 - Login (captures token)", "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) {", "  pm.collectionVariables.set('token', pm.response.json().token);", "}"] } }], "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/auth/login", "body": { "mode": "raw", "raw": "{\n  \"email\": \"labstudent@example.com\",\n  \"password\": \"StrongPass123!\"\n}" } } },
+    { "name": "3 - Notes WITHOUT token (expect 401)", "request": { "method": "GET", "url": "{{baseUrl}}/api/notes" } },
+    { "name": "4 - Who am I?", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/api/auth/me" } },
+    { "name": "5 - Create note (captures noteId)", "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) {", "  pm.collectionVariables.set('noteId', pm.response.json().note.id);", "}"] } }], "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/notes", "body": { "mode": "raw", "raw": "{\n  \"title\": \"My First Note\",\n  \"content\": \"Web Dev III Lab 4 note.\"\n}" } } },
+    { "name": "6 - List own notes", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/notes" } },
+    { "name": "7 - Update note", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/notes/{{noteId}}", "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated Note\",\n  \"content\": \"Updated using Postman.\"\n}" } } },
+    { "name": "8 - Delete note", "request": { "method": "DELETE", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/notes/{{noteId}}" } },
+    { "name": "9 - Chat history", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/chat/history?room=general" } },
+    { "name": "10 - Admin RBAC (403 until promoted)", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/api/admin/stats" } }
+  ]
+}

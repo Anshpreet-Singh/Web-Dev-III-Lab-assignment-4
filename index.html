@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <title>SecureConnect · Your private space</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="auth-brand-inner">
+        <a class="wordmark light" href="/" aria-label="SecureConnect home"><span class="brand-mark">✦</span> Secure<span>Connect</span></a>
+        <div class="auth-intro"><div class="auth-eyebrow"><span class="pulse-dot"></span> SECURE BY DESIGN</div>
+          <h1>Your ideas.<br />Your people.<br /><em>One safe space.</em></h1>
+          <p>Write privately, connect instantly, and work with confidence. A simpler way to stay in sync.</p>
+          <div class="auth-highlight"><span class="highlight-icon">↗</span><div><strong>Built on trust</strong><span>Protected notes, real-time chat & smart access control.</span></div></div>
+        </div>
+        <div class="auth-bottom"><span>WEB DEVELOPMENT III · LAB 04</span><span>● SIGNED JWT SESSIONS</span></div>
+      </div>
+      <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
+    </div>
+    <main class="auth-panel">
+      <div class="auth-mobile-logo wordmark"><span class="brand-mark">✦</span> Secure<span>Connect</span></div>
+      <div class="auth-card">
+        <div class="auth-symbol">✳</div>
+        <div class="small-caps">WELCOME TO YOUR WORKSPACE</div>
+        <h2 id="auth-title">Good to have you back.</h2>
+        <p id="auth-subtitle">Sign in to pick up right where you left off.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" id="tab-login" class="auth-tab active" aria-selected="true">Sign in</button>
+          <button type="button" id="tab-signup" class="auth-tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form" autocomplete="on">
+          <div id="username-field" class="field hidden"><label for="auth-username">Full name</label><input id="auth-username" name="username" placeholder="e.g. Alex Morgan" minlength="3" maxlength="32" autocomplete="name" /></div>
+          <div class="field"><label for="auth-email">Email address</label><input id="auth-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
+          <div class="field"><div class="field-label-row"><label for="auth-password">Password</label><span class="hint" id="password-hint">Use your account password</span></div><div class="password-wrap"><input id="auth-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required /><button type="button" id="toggle-password" aria-label="Show password" title="Show password">◉</button></div></div>
+          <p class="form-error hidden" id="auth-error" role="alert"></p>
+          <button class="primary-btn auth-submit" type="submit" id="auth-submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-footnote">A protected workspace, powered by Node.js, JWT and Socket.IO.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="workspace" class="workspace hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header"><div class="wordmark light"><span class="brand-mark">✦</span> Secure<span>Connect</span></div><span class="sidebar-tag">WORKSPACE</span></div>
+      <div class="sidebar-section-label">GENERAL</div>
+      <nav class="sidebar-nav" aria-label="Main menu">
+        <button type="button" class="nav-link active" data-page="overview"><span class="nav-ico">◫</span> Overview</button>
+        <button type="button" class="nav-link" data-page="notes"><span class="nav-ico">▤</span> My notes <span id="notes-menu-count" class="nav-number">0</span></button>
+        <button type="button" class="nav-link" data-page="chat"><span class="nav-ico">◎</span> Live chat <span class="nav-new">LIVE</span></button>
+        <button type="button" id="admin-nav" class="nav-link hidden" data-page="admin"><span class="nav-ico">◇</span> Admin panel</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-security"><div class="security-icon">♧</div><strong>Safe & sound</strong><p>Your notes are private. Your messages are authenticated.</p></div>
+        <button class="sidebar-user" id="logout-btn" title="Click to sign out"><span class="avatar" id="user-avatar">A</span><span class="sidebar-user-text"><strong id="sidebar-username">Account</strong><small id="sidebar-role">Member</small></span><span class="logout-icon">↪</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="crumb">WORKSPACE</span> <span class="crumb-sep">/</span> <span id="current-page-label">Overview</span></div><div class="topbar-right"><span class="status-pill"><span class="status-dot"></span> Server connected</span><span id="header-avatar" class="avatar small-avatar">A</span></div></header>
+      <div class="page-content">
+        <section class="page active" id="page-overview">
+          <div class="greeting-row"><div><span class="overline">YOUR PERSONAL DASHBOARD</span><h1>Welcome back, <span id="greeting-name">there</span><span class="greeting-spark">✳</span></h1><p>Here’s a little overview of your secure space today.</p></div><div class="date-pill" id="today-date">Today</div></div>
+          <div class="welcome-banner"><div><div class="banner-eyebrow">✦ ALL SYSTEMS GO</div><h2>Make room for your<br />next great idea.</h2><p>Capture thoughts, collaborate in real time, and keep everything in one place.</p><button type="button" id="banner-create-note" class="banner-action">+ Create a note <span>→</span></button></div><div class="banner-art"><span class="floating-note note-a">✧</span><span class="floating-note note-b">✦</span><div class="banner-paper"><div></div><div></div><div></div><div></div><span>✳</span></div></div></div>
+          <div class="section-heading"><h3>Your workspace at a glance</h3><span class="muted">UPDATED IN REAL TIME</span></div>
+          <div class="stat-grid"><div class="stat-card"><span class="stat-icon lavender">▤</span><div class="stat-label">Your notes</div><div class="stat-value" id="stat-notes">0</div><div class="stat-helper">Private and protected</div></div><div class="stat-card"><span class="stat-icon mint">◎</span><div class="stat-label">Chat rooms</div><div class="stat-value">3</div><div class="stat-helper">Ready to connect</div></div><div class="stat-card"><span class="stat-icon peach">✳</span><div class="stat-label">Account status</div><div class="stat-value stat-text">Verified</div><div class="stat-helper">JWT authenticated</div></div></div>
+          <div class="overview-bottom"><div class="panel"><div class="panel-heading"><div><h3>Recent notes</h3><p>Pick up where you left off</p></div><button class="link-btn" type="button" data-go="notes">View all →</button></div><div id="recent-notes" class="recent-notes"></div></div><div class="panel quick-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>What would you like to do?</p></div></div><button type="button" class="quick-action" id="quick-new-note"><span class="quick-icon violet">＋</span><span><strong>Write a new note</strong><small>Keep your ideas organized</small></span><b>→</b></button><button type="button" class="quick-action" data-go="chat"><span class="quick-icon teal">↗</span><span><strong>Join the conversation</strong><small>Chat with your team instantly</small></span><b>→</b></button></div></div>
+        </section>
+
+        <section class="page" id="page-notes">
+          <div class="page-heading"><div><span class="overline">PRIVATE BY DEFAULT</span><h1>My notes <span class="heading-accent">✳</span></h1><p>Every idea deserves a safe place to land.</p></div><button type="button" class="primary-btn" id="new-note-btn">＋ New note</button></div>
+          <div class="notes-toolbar"><div class="search-wrap"><span>⌕</span><input id="notes-search" type="search" placeholder="Search your notes..." aria-label="Search notes" /></div><span id="notes-count-label" class="muted">0 notes</span></div>
+          <div id="notes-grid" class="notes-grid"></div>
+        </section>
+
+        <section class="page" id="page-chat">
+          <div class="page-heading"><div><span class="overline">REAL-TIME COMMUNICATION</span><h1>Live chat <span class="heading-accent">◎</span></h1><p>Good conversations happen in real time.</p></div><span class="chat-connection" id="socket-status"><span class="status-dot amber"></span> Connecting...</span></div>
+          <div class="chat-layout"><div class="chat-rooms"><div class="rooms-heading">CHANNELS <span>3</span></div><button class="room-link active" type="button" data-room="general"><span>#</span> general <small>⌁</small></button><button class="room-link" type="button" data-room="development"><span>#</span> development</button><button class="room-link" type="button" data-room="random"><span>#</span> random</button><div class="room-sidebar-note"><strong>✦ Just a heads up</strong><p>Channels are shared. Keep sensitive information in private notes.</p></div></div><div class="chat-main"><div class="chat-header"><div class="chat-header-icon">#</div><div><h3 id="chat-room-title">general</h3><p id="chat-room-desc">A space for everyday conversations</p></div><span id="online-count" class="online-indicator">0 online</span></div><div class="chat-feed" id="chat-messages"><div class="loading-text">Loading messages...</div></div><div class="chat-bottom"><div id="typing-label" class="typing-label"></div><form id="chat-form" class="chat-compose"><input id="chat-input" type="text" maxlength="1000" placeholder="Message #general" autocomplete="off" required /><button type="submit" aria-label="Send message" title="Send message">➤</button></form><div class="chat-hint">↵ Press Enter to send · Messages are shared with the room</div></div></div></div>
+        </section>
+
+        <section class="page" id="page-admin"><div class="page-heading"><div><span class="overline">ROLE-BASED ACCESS CONTROL</span><h1>Admin panel <span class="heading-accent">◇</span></h1><p>Only users with the admin role can view this area.</p></div><span class="admin-label">ADMIN ACCESS</span></div><div class="admin-stats"><div class="stat-card"><span class="stat-label">Registered users</span><span class="stat-value" id="admin-users-count">—</span></div><div class="stat-card"><span class="stat-label">Total notes</span><span class="stat-value" id="admin-notes-count">—</span></div><div class="stat-card"><span class="stat-label">Chat messages</span><span class="stat-value" id="admin-messages-count">—</span></div></div><div class="panel"><div class="panel-heading"><div><h3>Registered members</h3><p>Passwords and hashes are never exposed.</p></div></div><div class="table-scroll"><table class="members-table"><thead><tr><th>USER</th><th>EMAIL</th><th>ROLE</th><th>JOINED</th></tr></thead><tbody id="admin-users-table"></tbody></table></div></div></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="note-dialog" class="note-dialog"><form method="dialog" class="dialog-close-form"><button type="submit" class="dialog-close" aria-label="Close">×</button></form><div class="dialog-body"><span class="overline">YOUR PRIVATE NOTE</span><h2 id="note-dialog-title">New note</h2><form id="note-form"><div class="field"><label for="note-title">Title</label><input id="note-title" name="title" maxlength="100" placeholder="A brilliant idea..." required /></div><div class="field"><label for="note-content">Your thoughts</label><textarea id="note-content" name="content" maxlength="5000" rows="8" placeholder="Start writing here..."></textarea></div><div class="dialog-actions"><button type="button" class="danger-btn hidden" id="delete-note-btn">Delete note</button><div class="dialog-action-right"><button type="button" class="secondary-btn" id="cancel-note-btn">Cancel</button><button type="submit" class="primary-btn" id="save-note-btn">Save note →</button></div></div></form></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js" defer></script>
+</body>
+</html>
